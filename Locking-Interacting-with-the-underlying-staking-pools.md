@@ -1,0 +1,72 @@
+# What is staking with? 
+
+# Why would you stake? 
+
+# Prerequisites
+
+1. NEAR AccountID with keys you own
+2. Native NEAR account balance to cover gas costs / deposits. 
+3. Installed [near-cli-rs](https://docs.near.org/tools/near-cli)
+4. Find the accountID of the pool contract you'd like to use ex. `pool-name.poolv1.near`
+
+## Getting started w/ near-cli-rs
+
+Please follow the instructions [here](https://docs.near.org/tools/near-cli#installation) to find installation path that is suitable for your environment.
+
+Then, ensure you have an account imported: 
+
+```
+near account import-account using-web-wallet network-config mainnet
+```
+
+Or create a new account that you can fund:
+
+```
+near account create-account sponsor-by-faucet-service $ACCOUNT_ID autogenerate-new-keypair save-to-keychain network-config mainnet create
+```
+
+## Registering your account with VeNEAR
+
+Determine the storage deposit cost to register your AccountID with VeNEAR:
+
+```near contract call-function as-read-only venear.dao storage_balance_bounds json-args {} network-config mainnet now```
+
+This is denominated in yoctoNEAR. 
+```
+{
+  "max": "100000000000000000000000",
+  "min": "100000000000000000000000"
+}
+```
+
+The value above will be used in the next step to determine the deposit amount.
+
+Create the storage deposit to register:
+
+```near contract call-function as-transaction venear.dao storage_deposit json-args '{}' prepaid-gas '10.0 Tgas' attached-deposit '100000000000000000000000 yoctoNEAR' sign-as $YOUR_ACCOUNT_ID network-config mainnet sign-with-keychain send```
+
+Once this succeeds you are ready to move onto the next step to create a lockup. 
+
+
+## Creating a lockup
+
+Now you should be ready to deploy a lockup contract that determines your voting power through veNEAR. First, check how much is NEAR is needed to deposit into the lockup contract:
+
+```
+near contract call-function as-read-only venear.dao get_lockup_deployment_cost json-args {} network-config mainnet now
+```
+
+```
+2000000000000000000000000
+```
+
+This amount is denominated in yoctonear. This value represents how much NEAR to deposit:
+
+```near contract call-function as-transaction venear.dao deploy_lockup json-args '{}' prepaid-gas '100.0 Tgas' attached-deposit '2000000000000000000000000 yoctoNEAR' sign-as $YOUR_ACCOUNT_ID network-config mainnet sign-with-keychain send
+```
+
+It will return your Lockup account ID but in case you missed it, you can run: 
+
+```near contract call-function as-read-only venear.dao get_lockup_account_id json-args '{"account_id": "YOUR_ACCOUNT.near"}' network-config mainnet now```
+
+
