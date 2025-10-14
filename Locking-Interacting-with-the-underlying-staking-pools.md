@@ -1,6 +1,8 @@
-# What is staking with? 
+# What is staking with lockup contract?
 
-# Why would you stake? 
+In order to participate in governance you must lock/stake your native NEAR with a lockup contract associated with VeNEAR. This token manages your voting power based on the staked amount. Because of this, you should not stake to pool's directly but through the process outlined below which will manage your funds on your behalf.
+
+All staking pools deployed with `poolv1.near` are supported in the current `venear.dao` contract. Funds are locked in order to receive these rewards, as well as VeNEAR. 
 
 # Prerequisites
 
@@ -74,7 +76,7 @@ It will return your Lockup account ID but in case you missed it, you can run:
 near contract call-function as-read-only venear.dao get_lockup_account_id json-args '{"account_id": "YOUR_ACCOUNT.near"}' network-config mainnet now
 ```
 
-With this step completed you now should have your lockup contract account ID and be registered with the veNEAR token contract. This lockup contract you will be interacting with directly to setup the underlying staking pool and lock your native NEAR tokens.
+With this step completed you now should have your lockup contract account ID and be registered with the veNEAR token contract. This is the lockup contract you will be interacting with directly to setup the underlying staking pool and lock your native NEAR tokens.
 
 ## Selecting / using your staking pool
 
@@ -89,8 +91,17 @@ Before you deposit and stake funds into the lockup contract first run:
 near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near select_staking_pool json-args '{"select_staking_pool_account_id": "pool-name.poolv1.near"}' prepaid-gas '75.0 Tgas' sign-as $YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
 ```
 
-Now when you call `deposit_and_stake` on the following step, your lockup contract will stake those funds on your behalf. 
+Now when you call `deposit_and_stake` on the following step, your lockup contract will stake those funds on your behalf to the selected pool. 
 
 ```
-near contract call-function as-transaction lockup-example.near deposit_and_stake json-args '{"amount": "1000000000000000000000000000" }' prepaid-gas '125.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
+near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near deposit_and_stake json-args '{"amount": "1000000000000000000000000000" }' prepaid-gas '125.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
 ```
+
+## Unstaking
+
+After you've staked your funds you through the lockup contract you will need to unstake through the lockup as well. To perform this action you must unstake all of your tokens. 
+
+```
+near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near unstake_all json-args '' prepaid-gas '125.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
+```
+
