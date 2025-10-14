@@ -1,4 +1,6 @@
-# What is staking with lockup contract?
+| All of the functions described above can be preformed via the CLI. Note that as [gov.houseofstake.org](https://gov.houseofstake.org/) evolves more and more of this will be done via the UI, but if you want full control, want to stake with a pool that is not yet supported in the UI and are comfortable with the CLI, use the guide below.
+
+# What is staking with a lockup contract?
 
 In order to participate in governance you must lock your native NEAR with a lockup contract associated with veNEAR. The veNEAR token manages your voting power based on the amount you have locked. Because of this, you should not stake to pool's directly but through the process outlined below which will manage your funds on your behalf.
 
