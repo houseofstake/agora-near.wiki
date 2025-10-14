@@ -1,8 +1,10 @@
 # What is staking with lockup contract?
 
-In order to participate in governance you must lock/stake your native NEAR with a lockup contract associated with VeNEAR. This token manages your voting power based on the staked amount. Because of this, you should not stake to pool's directly but through the process outlined below which will manage your funds on your behalf.
+In order to participate in governance you must lock your native NEAR with a lockup contract associated with veNEAR. The veNEAR token manages your voting power based on the amount you have locked. Because of this, you should not stake to pool's directly but through the process outlined below which will manage your funds on your behalf.
 
-All staking pools deployed with `poolv1.near` are supported in the current `venear.dao` contract. Funds are locked in order to receive these rewards, as well as VeNEAR. 
+During deployment of the production House of Stake (HoS) contracts, the HoS Security Council whitelisted _**all**_ staking pools deployed with `poolv1.near` and are supported in the current `venear.dao` contract. Funds are locked in order to receive these rewards, as well as veNEAR. 
+
+You should also go look at the official Production config for HoS stake here: [HoS Production Config](https://github.com/houseofstake/hos-ops/blob/main/PRODUCTION.md)
 
 # Prerequisites
 
@@ -11,7 +13,7 @@ All staking pools deployed with `poolv1.near` are supported in the current `vene
 3. Installed [near-cli-rs](https://docs.near.org/tools/near-cli)
 4. Find the accountID of the pool contract you'd like to use ex. `pool-name.poolv1.near`
 
-## Getting started w/ near-cli-rs
+## Getting started with the `near-cli-rs`
 
 Please follow the instructions [here](https://docs.near.org/tools/near-cli#installation) to find installation path that is suitable for your environment.
 
@@ -27,9 +29,9 @@ Or create a new account that you can fund:
 near account create-account sponsor-by-faucet-service $ACCOUNT_ID autogenerate-new-keypair save-to-keychain network-config mainnet create
 ```
 
-## Registering your account with VeNEAR
+## Registering your account with veNEAR
 
-Determine the storage deposit cost to register your AccountID with VeNEAR:
+Determine the storage deposit cost to register your AccountID with the veNEAR contract:
 
 ```near contract call-function as-read-only venear.dao storage_balance_bounds json-args {} network-config mainnet now```
 
@@ -54,6 +56,8 @@ Once this succeeds you are ready to move onto the next step to create a lockup.
 
 ## Creating a lockup
 
+You might be wondering why the architecture was designed with a non-upgradeable lockup. Security and sovereignty is very important to House of Stake and given that, the idea was to give you a lockup contract you own and control. No matter what happens to the core contracts, or to the security council, you will own the funds in the lockup.
+
 Now you should be ready to deploy a lockup contract that determines your voting power through veNEAR. First, check how much is NEAR is needed to deposit into the lockup contract:
 
 ```
@@ -76,7 +80,7 @@ It will return your Lockup account ID but in case you missed it, you can run:
 near contract call-function as-read-only venear.dao get_lockup_account_id json-args '{"account_id": "YOUR_ACCOUNT.near"}' network-config mainnet now
 ```
 
-With this step completed you now should have your lockup contract account ID and be registered with the veNEAR token contract. This is the lockup contract you will be interacting with directly to setup the underlying staking pool and lock your native NEAR tokens.
+With this step completed you now should have your lockup contract Account ID and be registered with the veNEAR contract. This is the lockup contract you will be interacting with directly to setup the underlying staking pool and lock your native NEAR tokens.
 
 ## Selecting / using your staking pool
 
@@ -105,3 +109,10 @@ After you've staked your funds you through the lockup contract you will need to 
 near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near unstake_all json-args '' prepaid-gas '125.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
 ```
 
+## Conclusion 
+
+So now, you will have your:
+* Lockup contract deployed and vesting veNEAR based on the amount of NEAR you locked
+* Staked funds through that NEAR controlled by your lockup contract. 
+
+Please visit [House of Stake Support TG](https://t.me/near_hos_support) if you have any questions or concerns.
