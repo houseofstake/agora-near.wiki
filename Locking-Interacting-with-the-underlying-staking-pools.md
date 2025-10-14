@@ -86,7 +86,7 @@ Things you will need:
 Before you deposit and stake funds into the lockup contract first run:
 
 ```
-near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near select_staking_pool json-args '{"select_staking_pool_account_id": "staking_pool-example.near"}' prepaid-gas '75.0 Tgas' sign-as $YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
+near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near select_staking_pool json-args '{"select_staking_pool_account_id": "pool-name.poolv1.near"}' prepaid-gas '75.0 Tgas' sign-as $YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
 ```
 
 Now when you call `deposit_and_stake` on the following step, your lockup contract will stake those funds on your behalf. 
