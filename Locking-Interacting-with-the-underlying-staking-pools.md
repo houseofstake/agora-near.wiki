@@ -62,8 +62,7 @@ near contract call-function as-read-only venear.dao get_lockup_deployment_cost j
 
 This amount is denominated in yoctonear. This value represents how much NEAR to deposit:
 
-```near contract call-function as-transaction venear.dao deploy_lockup json-args '{}' prepaid-gas '100.0 Tgas' attached-deposit '2000000000000000000000000 yoctoNEAR' sign-as $YOUR_ACCOUNT_ID network-config mainnet sign-with-keychain send
-```
+```near contract call-function as-transaction venear.dao deploy_lockup json-args '{}' prepaid-gas '100.0 Tgas' attached-deposit '2000000000000000000000000 yoctoNEAR' sign-as $YOUR_ACCOUNT_ID network-config mainnet sign-with-keychain send```
 
 It will return your Lockup account ID but in case you missed it, you can run: 
 
