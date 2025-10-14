@@ -105,7 +105,7 @@ near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near deposit_an
 
 ## Unstaking
 
-After you've staked your funds you through the lockup contract you will need to unstake through the lockup as well. To perform this action you must unstake all of your tokens. 
+After you've staked your funds through the lockup contract you will need to unstake through the lockup as well. To perform this action you must unstake all of your tokens. 
 
 ```
 near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near unstake_all json-args '' prepaid-gas '125.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
