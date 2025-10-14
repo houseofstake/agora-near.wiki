@@ -62,7 +62,7 @@ near contract call-function as-read-only venear.dao get_lockup_deployment_cost j
 2000000000000000000000000
 ```
 
-This amount is denominated in yoctonear. This value represents how much NEAR to deposit:
+This amount is denominated in yoctonear. It represents how much NEAR to deposit:
 
 ```
 near contract call-function as-transaction venear.dao deploy_lockup json-args '{}' prepaid-gas '100.0 Tgas' attached-deposit '2000000000000000000000000 yoctoNEAR' sign-as $YOUR_ACCOUNT_ID network-config mainnet sign-with-keychain send
