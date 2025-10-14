@@ -1,4 +1,4 @@
-| All of the functions described above can be preformed via the CLI. Note that as [gov.houseofstake.org](https://gov.houseofstake.org/) evolves more and more of this will be done via the UI, but if you want full control, want to stake with a pool that is not yet supported in the UI and are comfortable with the CLI, use the guide below.
+> All of the functions described above can be preformed via the CLI. Note that as [gov.houseofstake.org](https://gov.houseofstake.org/) evolves more and more of this will be done via the UI, but if you want full control, want to stake with a pool that is not yet supported in the UI and are comfortable with the CLI, use the guide below.
 
 # What is staking with a lockup contract?
 
