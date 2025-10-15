@@ -100,7 +100,7 @@ near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near select_sta
 Now when you call `deposit_and_stake` on the following step, your lockup contract will stake those funds on your behalf to the selected pool. 
 
 ```
-near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near deposit_and_stake json-args '{"amount": "1000000000000000000000000000" }' prepaid-gas '125.0 Tgas' attached-deposit '2.1 NEAR' sign-as YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
+near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near deposit_and_stake json-args '{"amount": "1000000000000000000000000000" }' prepaid-gas '125.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
 ```
 
 ## Unstaking
