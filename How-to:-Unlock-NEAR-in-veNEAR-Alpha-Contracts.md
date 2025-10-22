@@ -9,7 +9,7 @@ Below you will find instructions to perform this action as well as the ability t
 First you will have to retrieve your lockup contract from the `v.voteagora.near` : 
 
 ```bash
-near contract call-function as-read-only v.voteagora.near get_lockup_account_id json-args '{"account_id": "YOUR_ACCOUNT_ID" }' network-config mainnet now
+near contract call-function as-read-only v.voteagora.near get_lockup_account_id json-args '{"account_id": "$YOUR_ACCOUNT_ID.near" }' network-config mainnet now
 ```
 
 This will return the accountId of your lockup contract ex. `a2cdab6ddf1554ab0981cc9c394e8dc5fc9aaf81.v.voteagora.near`
@@ -63,3 +63,5 @@ And lastly, once this transaction succeeds you may transfer your NEAR out of the
 ```bash
 near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near transfer json-args '{"amount": "4729646748314548980869390", "receiver_id": "$YOUR_ACCOUNT.near" }' prepaid-gas '100.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as $YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
 ```
+
+For a script implementation for that allows users to select their method of signing, see [here](https://github.com/voteagora/agora-near/wiki/How-to:-Unlock-NEAR-in-veNEAR-Alpha-Contracts)
