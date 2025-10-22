@@ -26,14 +26,14 @@ This will return the amount of locked NEAR in yoctoNEAR ex. `4729646748314548980
 
 There are two paths forward here but both have the same general flow. You may either unlock and withdraw your total balance of locked NEAR, which you saw in the last step. Or you may only unlock a partial amount which must obviously be less than the amount retrieved above. 
 
-For this particular case let’s will just assume you want to unlock and withdraw all of your locked NEAR; there will be an example command provided for partial withdrawal.
+For this particular case let’s will just assume you want to unlock and withdraw all of your locked NEAR; there will be an example command provided for partial withdrawal (but in the case specifies the full amount).
 
 **Note: you must sign these next transactions as the owner of the lockup contract i.e. from the account that deployed the lockup through the veNEAR contract. These instructions assume you have these keys in your keychain when using near-cli-rs**
 
 First we must begin the unlock step and receive a timestamp: 
 
 ```bash
-near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near begin_unlock_near json-args '{"amount": "4729646748314548980869390" }' prepaid-gas '125.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as $YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
+near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near begin_unlock_near json-args '{"amount": "4729646748314548980869390" }' prepaid-gas '100.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as $YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
 ```
 
 You can now call this function to see the timestamp which the block will need to exceed in order to conclude unlocking step:
@@ -42,20 +42,23 @@ You can now call this function to see the timestamp which the block will need to
 near contract call-function as-read-only $YOUR_LOCKUP_CONTRACT.near get_venear_unlock_timestamp json-args '{}' network-config mainnet now
 ```
 
-Timestamp in nanoseconds ex. `1760068156487095880` 
+Timestamp in nanoseconds ex. `1760068156487095880`. This value is calculated from the point in which you triggered this `begin_unlock_near`  transaction you must wait the ten minutes after this point to trigger the next step. 
 
 You can also verify your pending balance:
 
 ```bash
-near contract call-function as-read-only $YOUR_LOCKUP_CONTRACT.near get_venear_locked_balance get_venear_pending_balance json-args '{}' network-config mainnet now
+near contract call-function as-read-only $YOUR_LOCKUP_CONTRACT.near get_venear_pending_balance json-args '{}' network-config mainnet now
 ```
 
 It should return the same value in which you passed into the `begin_unlock_near` function. 
 
-This value is calculated from the point in which you triggered this `begin_unlock_near`  transaction and includes the unlock delay specified by the veNEAR contract.
-
 Once this timestamp has elapsed on the network you can finally unlock: 
 
 ```bash
-near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near end_unlock_near json-args '{"amount": "4729646748314548980869390" }' prepaid-gas '125.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as $YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
+near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near end_unlock_near json-args '{"amount": "4729646748314548980869390" }' prepaid-gas '100.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as $YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
 ```
+
+And lastly, once this transaction succeeds you may transfer your NEAR out of the contract:
+
+```bash
+near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near transfer json-args '{"amount": "4729646748314548980869390", "receiver_id": "$YOUR_ACCOUNT.near" }' prepaid-gas '100.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as $YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
