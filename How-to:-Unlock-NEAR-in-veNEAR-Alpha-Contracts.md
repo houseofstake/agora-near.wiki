@@ -22,7 +22,7 @@ near contract call-function as-read-only $YOUR_LOCKUP_CONTRACT.near get_venear_l
 
 This will return the amount of locked NEAR in yoctoNEAR ex. `4729646748314548980869390` 
 
-### Unlocking & Withdrawal
+## Unlocking & Withdrawal
 
 There are two paths forward here but both have the same general flow. You may either unlock and withdraw your total balance of locked NEAR, which you saw in the last step. Or you may only unlock a partial amount which must obviously be less than the amount retrieved above. 
 
