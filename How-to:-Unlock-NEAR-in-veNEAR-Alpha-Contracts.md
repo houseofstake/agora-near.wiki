@@ -42,7 +42,7 @@ You can now call this function to see the timestamp which the block will need to
 near contract call-function as-read-only $YOUR_LOCKUP_CONTRACT.near get_venear_unlock_timestamp json-args '{}' network-config mainnet now
 ```
 
-Timestamp in nanoseconds ex. `1760068156487095880`. This value is calculated from the point in which you triggered this `begin_unlock_near`  transaction you must wait the ten minutes after this point to trigger the next step. 
+Timestamp in nanoseconds ex. `1760068156487095880`. This value is calculated from the point in which you triggered this `begin_unlock_near`  transaction you must wait the 91.25 days after this point to trigger the next step. 
 
 You can also verify your pending balance:
 
