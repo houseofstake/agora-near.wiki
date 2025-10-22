@@ -62,3 +62,4 @@ And lastly, once this transaction succeeds you may transfer your NEAR out of the
 
 ```bash
 near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near transfer json-args '{"amount": "4729646748314548980869390", "receiver_id": "$YOUR_ACCOUNT.near" }' prepaid-gas '100.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as $YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
+```
