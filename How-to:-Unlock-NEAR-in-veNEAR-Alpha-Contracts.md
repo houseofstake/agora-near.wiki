@@ -32,7 +32,9 @@ For this particular case let’s will just assume you want to unlock and withdra
 
 First we must begin the unlock step and receive a timestamp: 
 
-`near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near begin_unlock_near json-args '{"amount": "4729646748314548980869390" }' prepaid-gas '125.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as $YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send`
+```bash
+near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near begin_unlock_near json-args '{"amount": "4729646748314548980869390" }' prepaid-gas '125.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as $YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
+```
 
 You can now call this function to see the timestamp which the block will need to exceed in order to conclude unlocking step:
 
