@@ -10,7 +10,6 @@ First you will have to retrieve your lockup contract from the `v.voteagora.near`
 
 ```bash
 near contract call-function as-read-only v.voteagora.near get_lockup_account_id json-args '{"account_id": "YOUR_ACCOUNT_ID" }' network-config mainnet now
-
 ```
 
 This will return the accountId of your lockup contract ex. `a2cdab6ddf1554ab0981cc9c394e8dc5fc9aaf81.v.voteagora.near`
@@ -19,7 +18,6 @@ Now we can query this contract and see how much NEAR you have locked:
 
 ```bash
 near contract call-function as-read-only $YOUR_LOCKUP_CONTRACT.near get_venear_locked_balance json-args '{}' network-config mainnet now
-
 ```
 
 This will return the amount of locked NEAR in yoctoNEAR ex. `4729646748314548980869390` 
@@ -38,7 +36,9 @@ First we must begin the unlock step and receive a timestamp:
 
 You can now call this function to see the timestamp which the block will need to exceed in order to conclude unlocking step:
 
-`near contract call-function as-read-only $YOUR_LOCKUP_CONTRACT.near get_venear_unlock_timestamp json-args '{}' network-config mainnet now`
+```bash
+near contract call-function as-read-only $YOUR_LOCKUP_CONTRACT.near get_venear_unlock_timestamp json-args '{}' network-config mainnet now
+```
 
 Timestamp in nanoseconds ex. `1760068156487095880` 
 
@@ -54,4 +54,6 @@ This value is calculated from the point in which you triggered this `begin_unloc
 
 Once this timestamp has elapsed on the network you can finally unlock: 
 
-`near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near end_unlock_near json-args '{"amount": "4729646748314548980869390" }' prepaid-gas '125.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as $YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send`
+```bash
+near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near end_unlock_near json-args '{"amount": "4729646748314548980869390" }' prepaid-gas '125.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as $YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
+```
