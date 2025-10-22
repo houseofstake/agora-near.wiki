@@ -78,4 +78,6 @@ After this is successful you can withdraw from the underlying staking pool contr
 near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near withdraw_all_from_staking_pool json-args '{}' prepaid-gas '175.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as $YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
 ```
 
-For a script implementation for that allows users to select their method of signing, see [here](https://github.com/voteagora/agora-near/wiki/How-to:-Unlock-NEAR-in-veNEAR-Alpha-Contracts)
+## Helpers
+
+For a script implementation that allows users to select their method of signing, see [here](https://github.com/voteagora/agora-near/wiki/How-to:-Unlock-NEAR-in-veNEAR-Alpha-Contracts)
