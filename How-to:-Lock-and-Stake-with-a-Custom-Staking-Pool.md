@@ -90,6 +90,12 @@ Things you will need:
 1. Staking pool account ID
 2. Your lockup contract that was set up above
 3. Your NEAR account that created the deposit and registered for storage.
+4. Additional balance in the lockup contract not counting the storage deposit.
+
+*Note*: You must transfer NEAR that counts as an additional balance into the contract, this amount can be deposited and staked:
+```
+near tokens $YOUR_ACCOUNT_ID.near send-near $YOUR_LOCKUP_CONTRACT.near '1 NEAR' network-config mainnet sign-with-keychain send
+```
 
 Before you deposit and stake funds into the lockup contract first run:
 
