@@ -2,6 +2,11 @@
 
 This guide is for users who have locked their NEAR tokens in the Alpha versions of the HoS contract. It kicks off the process to unlock and transfer their remaining NEAR in the old lock up contracts that have been deployed by `v.voteagora.near`
 
+There are two approachs:
+
+1. Using this tool: https://unlock.houseofstake.dev/
+2. Using the CLI and this guide.
+
 Below you will find instructions to perform this action as well as the ability to verify locked and pending balances.
 
 ## Retrieving the lockup contract
@@ -77,7 +82,6 @@ And lastly, once this transaction succeeds you may transfer your NEAR out of the
 ```bash
 near contract call-function as-transaction $YOUR_LOCKUP_CONTRACT.near transfer json-args '{"amount": "4729646748314548980869390", "receiver_id": "$YOUR_ACCOUNT.near" }' prepaid-gas '100.0 Tgas' attached-deposit '1 yoctoNEAR' sign-as $YOUR_ACCOUNT.near network-config mainnet sign-with-keychain send
 ```
-
 
 
 ## Helpers
